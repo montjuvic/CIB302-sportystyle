@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SportyStyle</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">SportyStyle</div>
+    <div class="nav-right">
+      <span id="bienvenida"></span>
+      <button id="btn-login" onclick="login()">Iniciar Sesión</button>
+      <button id="btn-logout" onclick="logout()" style="display:none">Cerrar Sesión</button>
+    </div>
+  </nav>
+
+  <!-- TIENDA -->
+  <div id="tienda">
+
+    <section class="categoria">
+      <h2>Camisetas Deportivas</h2>
+      <div class="productos">
+        <div class="producto">
+          <img src="img/azul.png" alt="Camiseta Azul"/>
+          <h3>Camiseta Azul Pro</h3>
+          <p>Camiseta de alto rendimiento, tela transpirable.</p>
+          <span class="precio">$12.990</span>
+          <button onclick="agregarAlCarrito('Camiseta Azul Pro', 12990)">Agregar al carrito</button>
+        </div>
+        <div class="producto">
+          <img src="img/roja.png" alt="Camiseta Roja"/>
+          <h3>Camiseta Roja Elite</h3>
+          <p>Diseño ergonómico para máximo rendimiento.</p>
+          <span class="precio">$13.990</span>
+          <button onclick="agregarAlCarrito('Camiseta Roja Elite', 13990)">Agregar al carrito</button>
+        </div>
+        <div class="producto">
+          <img src="img/verde.png" alt="Camiseta Verde"/>
+          <h3>Camiseta Verde Speed</h3>
+          <p>Ligera y resistente, ideal para entrenamientos.</p>
+          <span class="precio">$11.990</span>
+          <button onclick="agregarAlCarrito('Camiseta Verde Speed', 11990)">Agregar al carrito</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="categoria">
+      <h2>Pantalones Deportivos</h2>
+      <div class="productos">
+        <div class="producto">
+          <img src="img/s-azul.png" alt="Pantalón Azul"/>
+          <h3>Pantalón Azul FC</h3>
+          <p>Corte moderno con elasticidad total.</p>
+          <span class="precio">$15.990</span>
+          <button onclick="agregarAlCarrito('Pantalón Azul FC', 15990)">Agregar al carrito</button>
+        </div>
+        <div class="producto">
+          <img src="img/s-negro.png" alt="Pantalón Negro"/>
+          <h3>Pantalón Negro #10</h3>
+          <p>Clásico y cómodo para cualquier deporte.</p>
+          <span class="precio">$14.990</span>
+          <button onclick="agregarAlCarrito('Pantalón Negro #10', 14990)">Agregar al carrito</button>
+        </div>
+        <div class="producto">
+          <img src="img/s-rojo.png" alt="Pantalón Rojo"/>
+          <h3>Pantalón Rojo Sport</h3>
+          <p>Tela de secado rápido, ideal para competencia.</p>
+          <span class="precio">$16.990</span>
+          <button onclick="agregarAlCarrito('Pantalón Rojo Sport', 16990)">Agregar al carrito</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="categoria">
+      <h2>Accesorios de Deporte</h2>
+      <div class="productos">
+        <div class="producto">
+          <img src="img/b-blanco.png" alt="Balón Clásico"/>
+          <h3>Balón Clásico</h3>
+          <p>Balón de fútbol tradicional, cuero sintético.</p>
+          <span class="precio">$9.990</span>
+          <button onclick="agregarAlCarrito('Balón Clásico', 9990)">Agregar al carrito</button>
+        </div>
+        <div class="producto">
+          <img src="img/b-verde.png" alt="Balón Verde"/>
+          <h3>Balón Verde Neon</h3>
+          <p>Alta visibilidad para entrenar en cualquier clima.</p>
+          <span class="precio">$8.990</span>
+          <button onclick="agregarAlCarrito('Balón Verde Neon', 8990)">Agregar al carrito</button>
+        </div>
+        <div class="producto">
+          <img src="img/b-amarillo.png" alt="Balón Amarillo"/>
+          <h3>Balón Amarillo Pro</h3>
+          <p>Diseño bicolor de alta durabilidad.</p>
+          <span class="precio">$10.990</span>
+          <button onclick="agregarAlCarrito('Balón Amarillo Pro', 10990)">Agregar al carrito</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CARRITO -->
+  <div id="carrito">
+    <h2>Carrito de Compras</h2>
+    <div id="items-carrito"></div>
+    <p><strong>Total: $<span id="total">0</span></strong></p>
+    <button id="btn-pagar" onclick="mostrarFormulario()">Proceder al pago</button>
+  </div>
+
+  <!-- FORMULARIO DE PAGO -->
+  <div id="formulario-pago" style="display:none">
+    <h2>Datos de envío</h2>
+    <input type="text" id="nombre" placeholder="Nombre completo" />
+    <input type="text" id="direccion" placeholder="Dirección de envío" />
+    <input type="email" id="correo" placeholder="Correo electrónico" />
+    <input type="text" id="telefono" placeholder="Teléfono (ej: 912345678)" />
+    <button onclick="procesarPago()">Confirmar compra</button>
+    <button onclick="volverTienda()">Volver</button>
+  </div>
+
+  <!-- CONFIRMACION -->
+  <div id="confirmacion" style="display:none">
+    <h2>Gracias por tu compra</h2>
+    <div id="detalle-pedido"></div>
+    <button onclick="nuevaCompra()">Volver a la tienda</button>
+  </div>
+
+  <script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
